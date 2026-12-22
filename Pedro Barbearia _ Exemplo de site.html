@@ -1,0 +1,117 @@
+git remote add origin https://github.com/karioka123gy-beep/barbearia.git
+git branch -M main
+git push -u origin main
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pedro Barbearia | Exemplo de site</title>
+<meta name="claude:search" content="Site de demonstração de uma barbearia, com serviços, horários, localização e pedido de horário pelo WhatsApp. Visual verde escuro com listras de poste de barbeiro.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f2;--tx:#12231f;--mu:#52655f;--ln:#c9d3ce;--dk:#0f3b33;--on:#fff;--red:#c22f2f;--blue:#2456a6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1715;--tx:#e8efec;--mu:#9db1aa;--ln:#2a3f39;--dk:#14483e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1715;--tx:#e8efec;--mu:#9db1aa;--ln:#2a3f39;--dk:#14483e;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.55 Figtree,system-ui,sans-serif}
+.w{max-width:760px;margin:auto;padding:0 20px}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:.95;margin:0}
+h1{font-size:clamp(64px,19vw,136px);font-weight:900}
+h2{font-size:42px;margin-bottom:18px}
+.demo{font-size:13px;text-align:center;padding:6px 12px;color:var(--mu)}
+header{background:var(--dk);color:var(--on);padding:40px 0 34px}
+header p{font-size:19px;max-width:30ch}
+.pole{height:16px;background:repeating-linear-gradient(135deg,var(--red) 0 16px,#fff 16px 32px,var(--blue) 32px 48px,#fff 48px 64px)}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:4px;padding:15px 22px;font:600 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #e8a317;outline-offset:2px}
+section{padding:48px 0 0}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln)}
+li span{color:var(--mu);text-align:right}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:600}
+input,select{width:100%;min-width:0;font:400 17px Figtree,system-ui,sans-serif;padding:12px;border:1px solid var(--ln);border-radius:4px;background:var(--bg);color:var(--tx)}
+#erro{color:var(--red);margin:0;font-weight:600}
+a.link{color:inherit;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:14px}
+.g button{padding:12px 0;border:1px solid var(--ln);border-radius:4px;background:var(--bg);color:var(--tx);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
+.g button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;text-decoration:line-through}
+footer{margin-top:56px;background:var(--dk);color:var(--on);padding:24px 0}
+</style>
+</head>
+<body>
+<div class="demo">Exemplo de demonstração, ainda não é o site oficial.</div>
+<div class="pole"></div>
+<header><div class="w">
+<h1>Pedro Barbearia</h1>
+<p>Corte e barba no Nova Esperança, em Montes Claros. Escolha o dia e peça seu horário.</p>
+<a class="btn" href="#agendar">Pedir horário</a>
+</div></header>
+<main class="w">
+<section><h2>Serviços</h2>
+<ul>
+<li><b>Corte</b><span>Tesoura ou máquina</span></li>
+<li><b>Barba</b><span>Aparada e desenhada</span></li>
+<li><b>Corte e barba</b><span>O serviço completo</span></li>
+<li><b>Sobrancelha</b><span>Acabamento</span></li>
+</ul></section>
+<section id="agendar"><h2>Peça seu horário</h2>
+<form id="f">
+<label>Seu nome<input id="n" required autocomplete="name"></label>
+<label>Serviço<select id="s"><option>Corte</option><option>Barba</option><option>Corte e barba</option><option>Sobrancelha</option></select></label>
+<label>Dia<input id="d" type="date" required></label>
+<label>Horário<select id="h"></select></label>
+<p id="erro" role="alert"></p>
+<button class="btn">Enviar pelo WhatsApp</button>
+<small>O horário só fica marcado depois da confirmação da barbearia.</small>
+</form></section>
+<section id="adm" hidden><h2>Área do barbeiro</h2>
+<label>Dia<input id="ad" type="date"></label>
+<p>Toque em um horário para marcar como ocupado. Toque de novo para liberar.</p>
+<div class="g" id="g"></div>
+<p id="st" role="status"></p></section>
+<section><h2>Horários</h2>
+<ul><li><b>Segunda a sábado</b><span>8h às 19h</span></li><li><b>Domingo</b><span>Fechado</span></li></ul></section>
+<section><h2>Onde estamos</h2>
+<p>Av. Montes Claros, 163, Nova Esperança<br>Montes Claros, MG</p>
+<a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pedro+Barbearia+Av.+Montes+Claros+163+Nova+Esperan%C3%A7a">Abrir no Google Maps</a></section>
+</main>
+<footer><div class="w">WhatsApp: <a class="link" target="_blank" rel="noopener" href="https://wa.me/5538997362836">(38) 99736-2836</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+for(let m=480;m<=1110;m+=30)$('h').add(new Option(Math.floor(m/60)+':'+String(m%60).padStart(2,'0')));
+const t=new Date();$('d').min=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const times=[...$('h').options].map(o=>o.value);
+let db=null,busy={},ready=false,saving=false;
+const taken=d=>busy[d]||[];
+function draw(){
+for(const o of $('h').options){const x=taken($('d').value).includes(o.value);o.disabled=x;o.text=x?o.value+' (ocupado)':o.value}
+if($('h').selectedOptions[0]?.disabled)$('h').value=times.find(v=>!taken($('d').value).includes(v))||'';
+for(const b of $('g').children){b.setAttribute('aria-pressed',taken($('ad').value).includes(b.textContent));b.disabled=!ready||!$('ad').value||saving}
+}
+for(const v of times){const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=async()=>{
+const day=$('ad').value,l=taken(day),h=l.includes(v)?l.filter(x=>x!==v):[...l,v];
+saving=true;draw();$('st').textContent='Salvando...';
+try{await db.doc('agenda/'+day).set({h});busy[day]=h;$('st').textContent='Salvo.'}catch(e){$('st').textContent='Não foi possível salvar. Tente de novo.'}
+saving=false;draw()};$('g').append(b)}
+$('d').onchange=$('ad').onchange=draw;
+$('ad').value=$('d').min;draw();
+(async()=>{if(!window.claude)return;
+db=await claude.use('db');if(!db)return;
+const u=await claude.use('user');if(await u?.canEdit())$('adm').hidden=false;
+db.collection('agenda').onSnapshot(q=>{busy={};q.docs.forEach(x=>busy[x.ref?.id||x.id]=x.data().h||[]);ready=true;draw()},()=>{$('st').textContent='Não foi possível carregar a agenda. Recarregue a página.'});
+})();
+$('f').addEventListener('submit',e=>{
+e.preventDefault();
+const d=new Date($('d').value+'T'+$('h').value.padStart(5,'0'));
+$('erro').textContent=d.getDay()===0?'Fechamos aos domingos. Escolha outro dia.':d<new Date()?'Esse horário já passou. Escolha outro.':'';
+if(!$('h').value||taken($('d').value).includes($('h').value))$('erro').textContent='Horário ocupado. Escolha outro.';
+if($('erro').textContent)return;
+const msg=`Olá! Sou ${$('n').value}. Quero marcar ${$('s').value.toLowerCase()} no dia ${d.toLocaleDateString('pt-BR')} às ${$('h').value}.`;
+const a=document.createElement('a');a.href='https://wa.me/5538997362836?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
+});
+</script>
+</body>
+</html>
